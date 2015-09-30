@@ -2,6 +2,14 @@ Here we are capturing the design of a generic WiFi interface that will be implem
 
 This page will be deleted and/or used for the basis of proper documentation when work has been completed.   There is a [forum thread](http://forum.espruino.com/conversations/275060/) discussing this work item.  There is also an explicit work item tracking the detailed implementation and design [(#589)](https://github.com/espruino/Espruino/issues/589).
 
+Before we go deep into design thoughts, it is always good to see what others have done.  There is absolutely no reason that we don't just do exactly what has been done before.  Here are some variants:
+
+* [particle.io](https://docs.particle.io/reference/firmware/photon/#wifi)
+* [smart.js](https://github.com/cesanta/smart.js/tree/master#wifi)
+* [Windows WiFIDirectDevice](https://msdn.microsoft.com/library/windows/apps/dn297617)
+* [Android WiFiManager](http://developer.android.com/reference/android/net/wifi/WifiManager.html)
+* Others???
+ 
 ----
 
 ###setPower
