@@ -30,8 +30,10 @@ The callback is called with err==null on success. Could maybe also return the IP
 
 ####Comments
 * `Kolban`: When should the callback occur?  Choices include when connected or when connected AND ready for use?
+* `Sameh Hady`: I guess callback should occur once connected and ready. ( My vote )
 * `Kolban`: My vote would be an object of properties as opposed to positional parameters.
 * `Kolban`: What should be in the options like data?  For example static IP address, hostname etc etc?
+* `Sameh Hady`: Maybe an option to set auto connect true or false
 
 ----
 
@@ -54,6 +56,7 @@ The callback is called with err==null on success.
 
 ####Comments
 * `tve`: Should this be called `scan` as opposed to `getAPs`?
+* `Sameh Hady`: Vote for `scan`
 
 ----
 
@@ -99,3 +102,7 @@ If if AP mode (with wifi.createAP), call the callback with the second argument a
 Call the callback with the current address details: {ip:string, mac:string, ...?}
 
 The callback is called with err==null on success.
+
+
+####Comments
+* `Sameh Hady`: I prefer to make this function generic, something like `wifi.info(function(err, wifi) { ... })` that returns an object ( wifi.ip, wifi.mac, etc )
