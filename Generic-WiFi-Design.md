@@ -4,7 +4,7 @@ This page will be deleted and/or used for the basis of proper documentation when
 
 Before we go deep into design thoughts, it is always good to see what others have done.  There is absolutely no reason that we don't just do exactly what has been done before.  Here are some variants:
 
-* Espruino's **existing network connectivity libraries** for [ESP8266](http://www.espruino.com/ESP8266) (see bottom of page), [CC3000](http://www.espruino.com/Reference#WLAN) and [WIZnet Ethernet](http://www.espruino.com/Reference#Ethernet)
+* Espruino's **existing network connectivity libraries** for [ESP8266](http://www.espruino.com/ESP8266) (see bottom of page), [CC3000](http://www.espruino.com/Reference#WLAN),  [WIZnet Ethernet](http://www.espruino.com/Reference#Ethernet) **and** [GSM/GPRS](http://www.espruino.com/SIM900)
 * [particle.io](https://docs.particle.io/reference/firmware/photon/#wifi)
 * [smart.js](https://github.com/cesanta/smart.js/tree/master#wifi)
 * [Windows WiFIDirectDevice](https://msdn.microsoft.com/library/windows/apps/dn297617)
