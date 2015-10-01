@@ -92,6 +92,7 @@ Example: `wifi.createAP("ESP123","HelloWorld",5,"w­pa2_psk",print)`
 * `Kolban`: I had thought that a good name would have been `becomeAP` but I think I am now liking `createAP` better.
 * `Kolban`: My vote would be an object of properties as opposed to positional parameters.
 * `gw`: My preference is an object too - with sensible defaults (is there a channel that can be used legally in all regions? 5?)
+
 ----
 
 ###getConnectedDevices
