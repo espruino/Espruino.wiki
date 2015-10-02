@@ -1,5 +1,5 @@
-ESP8266 Espruino Port Design Notes
-==================================
+ESP8266 Espruino Design Notes
+=============================
 
 This page contains a number of random design notes for the esp8266 port of espruino.
 
@@ -10,6 +10,7 @@ The esp8266 modules come in a number of forms with varying flash chip sizes. The
 - The hardware can memory-map 1MBytes of flash, but it has to be read on word (4-byte) boundaries, it cannot be written as far as I know
 - Every memory map has a 16KB "user param" area that is reserved for applications to store non-volatile settings and such. This is used as the "save to flash" area in Espruino.
 - Every memory maps also has a 16KB "system param" area in which the SDK stores settings, including RF parameters and wifi settings
+- Finally there is an unused 4KB area just before the 2nd firmware in the larger memory maps, this "mirrors" the bootloader area but is not used.
 
 Flash size | FW size | FW#1 start | FW #2 start | Save to flash | System param | SPIFFs | Free
 :---------:|--------:|-----------:|------------:|--------------:|-------------:|-------:| -----:
