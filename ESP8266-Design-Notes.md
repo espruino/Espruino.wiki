@@ -18,3 +18,15 @@ Flash size | FW size | FW#1 start | FW #2 start | Save to flash | System param |
 1MB        | 492KB   | 0x001000   | 0x81000     | 0x7C000       | 0xFC000      | N/A    | 0x80000 (4KB)
 2MB        | 492KB   | 0x001000   | 0x81000     | 0x7C000       | 0x1FC000      | 0x100000 (1MB) | 0x80000 (4KB)
 4MB        | 492KB   | 0x001000   | 0x81000     | 0x7C000       | 0x3FC000      | 0x100000 (3MB) | 0x80000 (4KB)
+
+System time
+-----------
+The esp8266 has two notions of system time implemented in the SDK by `system_get_time()` and `system_get_rtc_time()`. The former has 1us granularity and comes off the CPU cycle counter, the latter has approx 57us granularity (need to check) and comes off the RTC clock. It's not clear yet whether the two are in sync or whether they can drift relative to one another. Both are 32-bit counters and thus need some form of roll-over handling in software to produce a JsSysTime.
+
+The RTC timer is preserved when the chip goes into sleep mode, including deep sleep, as well when it it reset (but not if reset using the ch_pd pin). For this reason, the plan is to use the RTC timer for `jshGetSystemTime()` and related functions. It is not yet known how expensive it is to retrieve the rtc timer vs the std timer.
+
+Timers
+------
+The esp8266 has a number of timers that can be used. The simplest to use is via `os_timer_arm()` and related functions. This has millisecond granularity and schedules a task, so it does not have very high priority nor resolution. There is a way to change the timer to have microsecond resolution, but it's not well documented what the side-effects are nor whether this does anything to the priority. Alternatively one can attach a callback to a hardware timer via `hw_timer_arm()` et. al. and that can fire either at NMI level or at FRC1 level (whatever that is). Clearly there will be task scheduling issues that need to be investigated, i.e., the callback will be limited in what it can safely call.
+
+The current plan is to use the hw_timer at NMI level and see whether this can be made to work reliably.
