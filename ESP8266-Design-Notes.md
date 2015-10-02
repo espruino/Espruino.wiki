@@ -21,9 +21,13 @@ Flash size | FW size | FW#1 start | FW #2 start | Save to flash | System param |
 
 System time
 -----------
-The esp8266 has two notions of system time implemented in the SDK by `system_get_time()` and `system_get_rtc_time()`. The former has 1us granularity and comes off the CPU cycle counter, the latter has approx 57us granularity (need to check) and comes off the RTC clock. It's not clear yet whether the two are in sync or whether they can drift relative to one another. Both are 32-bit counters and thus need some form of roll-over handling in software to produce a JsSysTime.
+The esp8266 has two notions of system time implemented in the SDK by `system_get_time()` and `system_get_rtc_time()`. The former has 1us granularity and comes off the CPU cycle counter, the latter has approx 57us granularity (need to check) and comes off the RTC clock. Both are 32-bit counters and thus need some form of roll-over handling in software to produce a JsSysTime.
 
-The RTC timer is preserved when the chip goes into sleep mode, including deep sleep, as well when it is reset (but not if reset using the ch_pd pin). For this reason, the plan is to use the RTC timer for `jshGetSystemTime()` and related functions. It is not yet known how expensive it is to retrieve the rtc timer vs the std timer.
+It seems pretty clear from the API and the calibration concepts that the RTC runs off an internal RC oscillator or something similar and the SDK provides functions to calibrate it WRT the crystal oscillator. 
+
+The RTC timer is preserved when the chip goes into sleep mode, including deep sleep, as well when it is reset (but not if reset using the ch_pd pin).
+
+It seems that the best course of action is to use the system timer for `jshGetSystemTime()` and related functions and to use the rtc timer only at start-up to initialize the system timer to the best guess available for the current date-time.
 
 Timers
 ------
