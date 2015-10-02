@@ -23,7 +23,7 @@ System time
 -----------
 The esp8266 has two notions of system time implemented in the SDK by `system_get_time()` and `system_get_rtc_time()`. The former has 1us granularity and comes off the CPU cycle counter, the latter has approx 57us granularity (need to check) and comes off the RTC clock. It's not clear yet whether the two are in sync or whether they can drift relative to one another. Both are 32-bit counters and thus need some form of roll-over handling in software to produce a JsSysTime.
 
-The RTC timer is preserved when the chip goes into sleep mode, including deep sleep, as well when it it reset (but not if reset using the ch_pd pin). For this reason, the plan is to use the RTC timer for `jshGetSystemTime()` and related functions. It is not yet known how expensive it is to retrieve the rtc timer vs the std timer.
+The RTC timer is preserved when the chip goes into sleep mode, including deep sleep, as well when it is reset (but not if reset using the ch_pd pin). For this reason, the plan is to use the RTC timer for `jshGetSystemTime()` and related functions. It is not yet known how expensive it is to retrieve the rtc timer vs the std timer.
 
 Timers
 ------
