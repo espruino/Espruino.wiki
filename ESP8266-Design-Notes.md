@@ -25,9 +25,9 @@ The esp8266 has two notions of system time implemented in the SDK by `system_get
 
 It seems pretty clear from the API and the calibration concepts that the RTC runs off an internal RC oscillator or something similar and the SDK provides functions to calibrate it WRT the crystal oscillator. 
 
-The RTC timer is preserved when the chip goes into sleep mode, including deep sleep, as well when it is reset (but not if reset using the ch_pd pin).
+The RTC timer is preserved when the chip goes into light sleep mode, when it does a software restart (WDT, exception, or reset call) but it is lost after a deep sleep or an external reset input.
 
-It seems that the best course of action is to use the system timer for `jshGetSystemTime()` and related functions and to use the rtc timer only at start-up to initialize the system timer to the best guess available for the current date-time.
+The implementation uses the system timer for `jshGetSystemTime()` and related functions and uses the rtc timer only at start-up to initialize the system timer to the best guess available for the current date-time.
 
 Timers
 ------
