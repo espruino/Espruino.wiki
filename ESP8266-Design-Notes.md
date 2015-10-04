@@ -34,3 +34,16 @@ Timers
 The esp8266 has a number of timers that can be used. The simplest to use is via `os_timer_arm()` and related functions. This has millisecond granularity and schedules a task, so it does not have very high priority nor resolution. There is a way to change the timer to have microsecond resolution, but it's not well documented what the side-effects are nor whether this does anything to the priority. Alternatively one can attach a callback to a hardware timer via `hw_timer_arm()` et. al. and that can fire either at NMI level or at FRC1 level (whatever that is). Clearly there will be task scheduling issues that need to be investigated, i.e., the callback will be limited in what it can safely call.
 
 The current plan is to use the hw_timer at NMI level and see whether this can be made to work reliably.
+
+Main loop processing
+--------------------
+Espruino has the concept of a "main loop" which is executed to perform an iteration of work.  Since the ESP8266
+needs control to be returned to itself to do work, the current design and implementation take advantage of this.
+The ESP8266 has the concept of "task queues".  The idea behind this is that a task queue is a queue of work items
+that should be run when the ESP8266 finds time to do them.  When the Espruino code is loaded, a task is added to the work queue to run one instance of the main loop.  Control then returns back to the ESP8266.   When it can, the
+ESP8266 then runs this task ... which runs one instance of the main loop ... and when that instance completes, 
+a new task is added to the task queue and control returns back to ESP8266.   In effect, this means that either
+the ESP8266 is in the Espruino code ... or it has returned from the Espruino code and there is a task awaiting
+servicing which, when run, will cause a return to the Espruino code.  This seems to be working satisfactorily
+for just now but principles and theory suggest that if an instance of calling the main loop "takes too long" then
+that could starve the return to the ESP8266 which may result in (worst case) a watch dog timer halt occurring.
