@@ -24,5 +24,12 @@ Part of the concept of variables are references and locks.   References are the 
 
 **Q - Kolban 2015-10-05**: When a variable is created, is it locked?
 
+####Invoking functions passed as variables
+Consider the notion of a JsVar that represents a function.  How can we invoke that function from within our C code?  The answer is to use the `jsiQueueEvents()` call.   Here is an example invoking the function referenced by the JsVar variable called `jsGotIpCallback` which takes two parameters:
+
+    JsVar *params[2];
+    params[0] = jsvNewFromInteger(eventType);
+    params[1] = details;
+    jsiQueueEvents(NULL, jsGotIpCallback, params, 2);
 
 
