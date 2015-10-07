@@ -29,6 +29,8 @@ The RTC timer is preserved when the chip goes into light sleep mode, when it doe
 
 The implementation uses the system timer for `jshGetSystemTime()` and related functions and uses the rtc timer only at start-up to initialize the system timer to the best guess available for the current date-time.
 
+From a JavaScript perspective, we can get and set the system time using the JS functions called `getTime()` and `setTime()`.  These get and take a time in seconds (float).
+
 Timers
 ------
 The esp8266 has a number of timers that can be used. The simplest to use is via `os_timer_arm()` and related functions. This has millisecond granularity and schedules a task, so it does not have very high priority nor resolution. There is a way to change the timer to have microsecond resolution, but it's not well documented what the side-effects are nor whether this does anything to the priority. Alternatively one can attach a callback to a hardware timer via `hw_timer_arm()` et. al. and that can fire either at NMI level or at FRC1 level (whatever that is). Clearly there will be task scheduling issues that need to be investigated, i.e., the callback will be limited in what it can safely call.
