@@ -48,6 +48,7 @@ Consider the notion of a JsVar that represents a function.  How can we invoke th
 * jsvNewFromString - Create a JsVar from a string.
 * jsvNewStringOfLength
 * jsvIsEmptyString
+* jsvIsString
 * jsvIsStringNumericInt
 * jsvIsStringNumericStrict
 * jsvIsStringEqualOtStartsWith
