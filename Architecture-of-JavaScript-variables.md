@@ -32,4 +32,26 @@ Consider the notion of a JsVar that represents a function.  How can we invoke th
     params[1] = details;
     jsiQueueEvents(NULL, jsGotIpCallback, params, 2);
 
+#Key Functions by category
+##Strings
 
+* jsvAppendStringVar
+* jsvAppendStringVarComplete
+* jsvAsString
+* jsvCompareString
+* jsvGetConstString
+* jsvGetString
+* jsvGetStringIndexOf
+* jsvGetStringLength
+* jsvGetCharInString
+* jsvNewFromStringVar
+* jsvNewFromString - Create a JsVar from a string.
+* jsvNewStringOfLength
+* jsvIsEmptyString
+* jsvIsStringNumericInt
+* jsvIsStringNumericStrict
+* jsvIsStringEqualOtStartsWith
+* jsvIsStringEqual
+* jsvIsStringEqualAndUnlock
+* jsvSetString
+* jsvStringTrimRight
