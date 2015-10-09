@@ -65,6 +65,7 @@ The callback is called with err==null on success.
 ####Comments
 * `tve`: Should this be called `scan` as opposed to `getAPs`?
 * `Sameh Hady`: Vote for `scan`
+* `rakeshpai`: +1 for `scan`. I think we can add a `.rssi` to every returned object as well.
 
 ----
 
@@ -137,3 +138,26 @@ Call the function with address details - items left out are not changed: `{ip:st
 Current behaviour on CC3000/WIZnet is to do DHCP if called without arguments.
 
 The callback is called with err==null on success.
+
+####Comments
+* `rakeshpai`: I'd vote against having this method, and rolling the configuration into the arguments accepted by `.createAP` or `.connect` methods instead.
+
+----
+
+###setDNS
+`wifi.setDNS(dnsServers)`
+
+Sets the DNS servers that should be used.
+
+Example: `wifi.setDNS(["8.8.8.8", "8.8.4.4"]);
+
+####Comments
+* `rakeshpai`: Not entirely sure about where this method should exist. Is `wifi` even the right place? Also, should this method exist at all, or should this just be part of the config required to start a connection?
+
+----
+
+###rssi
+`wifi.rssi()` or `wifi.rssi('access point')`
+
+Gets the signal strength of the router when connected to it, or of an access point if specified.
+
