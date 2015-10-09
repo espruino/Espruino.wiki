@@ -92,7 +92,7 @@ Example: `wifi.createAP("ESP123","HelloWorld",5,"w­pa2_psk",print)`
 * `Kolban`: I had thought that a good name would have been `becomeAP` but I think I am now liking `createAP` better.
 * `Kolban`: My vote would be an object of properties as opposed to positional parameters.
 * `gw`: My preference is an object too - with sensible defaults (is there a channel that can be used legally in all regions? 5?)
-* `rakeshpai`: We'd need a corresponding method to stop the AP as well. Symmetric sounding names might be a good idea, ala `startAP` and `stopAP`.
+* `rakeshpai`: We'd need a corresponding method to stop the AP as well. Symmetric sounding names might be a good idea, ala `startAP` and `stopAP`. Also, +1 for object. There are other properties we can set when creating an AP ([example](https://github.com/esp8266/Arduino/issues/76)), and having them as positional arguments would make it difficult to use.
 
 ----
 
