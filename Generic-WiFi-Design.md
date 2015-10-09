@@ -96,6 +96,13 @@ Example: `wifi.createAP("ESP123","HelloWorld",5,"w­pa2_psk",print)`
 
 ----
 
+###stopAP
+`wifi.stopAP(function() { ... })`
+
+Stops an access point.
+
+----
+
 ###getConnectedDevices
 `wifi.getConnectedDevices(function(err, devices) { ... });`
 
