@@ -25,6 +25,7 @@ Initialise WiFi, or turn it off. That could be handy?
 #### Comments
 
 * `gw`: `setMode` was suggested here - I think something like that makes more sense?
+* `rakeshpai`: I'd suggest not exposing this, maybe? I think espruino knows enough about whether the WiFi radio needs to be powered or not (using `.createAP` or `.disconnect` or similar methods, and should decide on the user's behalf. This would make it easier to use, and potentially result in power savings. Just thinking out loud.
 
 ----
 
