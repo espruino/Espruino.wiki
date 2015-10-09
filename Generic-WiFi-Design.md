@@ -65,7 +65,7 @@ The callback is called with err==null on success.
 ####Comments
 * `tve`: Should this be called `scan` as opposed to `getAPs`?
 * `Sameh Hady`: Vote for `scan`
-* `rakeshpai`: +1 for `scan`. I think we can add a `.rssi` to every returned object as well.
+* `rakeshpai`: +1 for `scan`. We could consider `.rssi` instead of `signal_strength`, if it won't be confusing. Also, maybe `.mac` instead of `.mac_address`?
 
 ----
 
@@ -126,7 +126,7 @@ The callback is called with err==null on success.
 ####Comments
 * `Sameh Hady`: I prefer to make this function generic, something like `wifi.info(function(err, wifi) { ... })` that returns an object ( wifi.ip, wifi.mac, etc )
 * `gw`: The suggestion is that this is generic (in all but name), returning all that info. Choice of name is because that's what is currently implemented, but it could be changed. If it were changed I think there must be something more informative than `info` though. Probably needs to be `getX` to mirror a `setX` too.
-* Node uses `[os.networkInterfaces](https://nodejs.org/api/os.html#os_os_networkinterfaces)`, which could be interesting. We'd need to use a plural, since the hardware can be on multiple networks simultaneously, eg. acting as both a station and an AP. Also, would this need to be an asynchronous call? (It might be best to keep it async for compatibility though.)
+* `rakeshpai`: Node uses `[os.networkInterfaces](https://nodejs.org/api/os.html#os_os_networkinterfaces)`, which could be interesting. We'd need to use a plural, since the hardware can be on multiple networks simultaneously, eg. acting as both a station and an AP. Also, would this need to be an asynchronous call? (It might be best to keep it async for compatibility though.)
 
 ----
 
