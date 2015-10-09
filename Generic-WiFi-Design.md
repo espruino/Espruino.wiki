@@ -25,7 +25,7 @@ Initialise WiFi, or turn it off. That could be handy?
 #### Comments
 
 * `gw`: `setMode` was suggested here - I think something like that makes more sense?
-* `rakeshpai`: I'd suggest not exposing this, maybe? I think espruino knows enough about whether the WiFi radio needs to be powered or not (using `.createAP` or `.disconnect` or similar methods, and should decide on the user's behalf. This would make it easier to use, and potentially result in power savings. Just thinking out loud.
+* `rakeshpai`: I'd suggest not exposing this, maybe? I think espruino knows enough about whether the WiFi radio needs to be powered or not (using `.createAP` or `.disconnect` or similar methods), and should decide on the user's behalf. This would make it easier to use, and potentially result in power savings. Just thinking out loud.
 
 ----
 
@@ -42,6 +42,7 @@ The callback is called with err==null on success. Could maybe also return the IP
 * `Kolban`: My vote would be an object of properties as opposed to positional parameters.
 * `Kolban`: What should be in the options like data?  For example static IP address, hostname etc etc?
 * `Sameh Hady`: Maybe an option to set auto connect true or false
+* `rakeshpai`: I think the callback should be called only when it's ready. If we want intermediate states, we could make `.connect` return an event emitter, to which we can add listeners. Eg: `wifi.connect(...).on('...', function() { ... })`
 
 ----
 
