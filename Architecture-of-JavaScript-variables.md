@@ -56,3 +56,9 @@ Consider the notion of a JsVar that represents a function.  How can we invoke th
 * jsvIsStringEqualAndUnlock
 * jsvSetString
 * jsvStringTrimRight
+
+##Booleans
+
+* jsvGetBool
+* jsvIsBoolean
+* jsvNewFromBool
