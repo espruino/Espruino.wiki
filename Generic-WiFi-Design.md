@@ -9,6 +9,7 @@ Before we go deep into design thoughts, it is always good to see what others hav
 * [smart.js](https://github.com/cesanta/smart.js/tree/master#wifi)
 * [Windows WiFIDirectDevice](https://msdn.microsoft.com/library/windows/apps/dn297617)
 * [Android WiFiManager](http://developer.android.com/reference/android/net/wifi/WifiManager.html)
+* [NodeMCU firmware](https://github.com/nodemcu/nodemcu-firmware/wiki/nodemcu_api_en)
 * Others???
 
 Also, please bear in mind that WiFi/Ethernet/GSM aren't the only ways to connect to the net. I'm pretty sure Thread/6LoWPAN will be getting extremely popular soon, and it'd be good to have an API for that which behaves in a similar way.
