@@ -44,6 +44,7 @@ The callback is called with err==null on success. Could maybe also return the IP
 * `Kolban`: What should be in the options like data?  For example static IP address, hostname etc etc?
 * `Sameh Hady`: Maybe an option to set auto connect true or false
 * `rakeshpai`: I think the callback should be called only when it's ready. If we want intermediate states, we could make `.connect` return an event emitter, to which we can add listeners. Eg: `wifi.connect(...).on('...', function() { ... })`
+* `gw`: My vote is for connected only too. Maybe `wifi` itself should emit DHCP/etc events. See `rakeshpai`'s comments on `setIP` - maybe that could be removed and merged in here? Does that work nicely when we also consider connecting via Ethernet?
 
 ----
 
@@ -68,6 +69,7 @@ The callback is called with err==null on success.
 * `tve`: Should this be called `scan` as opposed to `getAPs`?
 * `Sameh Hady`: Vote for `scan`
 * `rakeshpai`: +1 for `scan`. We could consider `.rssi` instead of `signal_strength`, if it won't be confusing. Also, maybe `.mac` instead of `.mac_address`?
+* `gw`: ok, scan sounds good. The existing JS module uses `ssid/enc/signal/mac` and has done for a while. Is `signal` less confusing and shorter?
 
 ----
 
@@ -105,6 +107,9 @@ Example: `wifi.createAP("ESP123","HelloWorld",5,"w­pa2_psk",print)`
 
 Stops an access point.
 
+####Comments
+* `gw` : Does it make sense to just have `disconnect` - which stops the AP and/or disconnects from whatever it was connected to? Seems strange having to have 2 functions that do almost the same thing but in different circumstances.
+
 ----
 
 ###getConnectedDevices
@@ -129,6 +134,7 @@ The callback is called with err==null on success.
 * `Sameh Hady`: I prefer to make this function generic, something like `wifi.info(function(err, wifi) { ... })` that returns an object ( wifi.ip, wifi.mac, etc )
 * `gw`: The suggestion is that this is generic (in all but name), returning all that info. Choice of name is because that's what is currently implemented, but it could be changed. If it were changed I think there must be something more informative than `info` though. Probably needs to be `getX` to mirror a `setX` too.
 * `rakeshpai`: Node uses `[os.networkInterfaces](https://nodejs.org/api/os.html#os_os_networkinterfaces)`, which could be interesting. We'd need to use a plural, since the hardware can be on multiple networks simultaneously, eg. acting as both a station and an AP. Also, would this need to be an asynchronous call? (It might be best to keep it async for compatibility though.)
+* `gw`: yep, it'd need to be async to also work on other devices (like ESP8266 via AT commands). Interesting about multiple interfaces, but IMO in terms of name, `networkInterfaces` isn't really very obvious, and what would the `setter` version be? I'd say 95% of the time people will just use this to get the IP, so it'd be nice to make it easy to use for that case.
 
 ----
 
@@ -142,7 +148,9 @@ Current behaviour on CC3000/WIZnet is to do DHCP if called without arguments.
 The callback is called with err==null on success.
 
 ####Comments
+
 * `rakeshpai`: I'd vote against having this method, and rolling the configuration into the arguments accepted by `.createAP` or `.connect` methods instead.
+* `gw`: interesting. It'd still be nice to be able to force DHCP, but I guess a connect to the same AP without a disconnect first could do that. We also need to think about Ethernet/GSM, but I guess `connect` could work in those cases too.
 
 ----
 
@@ -155,6 +163,7 @@ Example: `wifi.setDNS(["8.8.8.8", "8.8.4.4"]);
 
 ####Comments
 * `rakeshpai`: Not entirely sure about where this method should exist. Is `wifi` even the right place? Also, should this method exist at all, or should this just be part of the config required to start a connection?
+* `gw`: I'd vote for sticking it as an option in `connect` - or if we're keeping `setIP` to put it in there - after all, chances are if you're setting DNS you want it set alongside IP/Gateway/etc.
 
 ----
 
@@ -163,3 +172,5 @@ Example: `wifi.setDNS(["8.8.8.8", "8.8.4.4"]);
 
 Gets the signal strength of the router when connected to it, or of an access point if specified.
 
+####Comments
+* `gw`: I'd be in favour of scrapping this? I wonder how often it'd be used, and `.scan` should do this for you (although it would obviously return other access points too). If `getIP` is being renamed to something more generic like `networkInterfaces`, the data could go in there too.
