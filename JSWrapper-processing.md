@@ -8,7 +8,7 @@ For example, imagine we have a fantastic C language piece of code that we wish t
 
 such that we will invoke:
 
-    JsVar *fooBar(JsVar name) {
+    JsVar *fooBar(JsVar *name) {
       // Code here that implements foobar
     }
 
