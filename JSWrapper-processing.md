@@ -37,6 +37,18 @@ It is not yet known the meanings and values of these nor which are optional vs m
 
 * `type` - Values seen include `class`, `staticmethod`, `staticproperty`, `method`, `property`,  `function`, `variable`, `library`, `event`, `idle`, `init`, `kill`.
 
+The optional properties `params`, `return` and `return_object` are used to auto generate documentation.   The `params` is an array of parameters where each parameter is itself as positional array of format:
+
+    ["<Parameter Name>", "<Variable type>", "<Description>"]
+
+The `return` is a property that describes the return type for the wrapper used for documentation generation.  It is an array of the format:
+
+    ["<Variable Type>", "<Description>"]
+
+The `return_object` is used to provide assistance to the auto complete function in the Web IDE.  It has a value which is a simple string that names the object type returned by this wrapper.
+
+In addition, any comments in the comment block following the close of the JSON will be included in the auto generated documentation for the wrapper.
+
 When the wrapper processor has completed running over the source files that contain wrappers, a new file is generated called `gen\jswrapper.c`.  It is this file that provides the underlying linkage to the JavaScript environment.  The implementation of the wrapper processor can be found in `scripts\build_jswrapper.py`.
 
 ####type = class
