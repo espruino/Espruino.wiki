@@ -109,6 +109,7 @@ Stops an access point.
 
 ####Comments
 * `gw` : Does it make sense to just have `disconnect` - which stops the AP and/or disconnects from whatever it was connected to? Seems strange having to have 2 functions that do almost the same thing but in different circumstances.
+* `bluebie`: the ESP8266 can be connected to an AP while also producing it's own AP, so it does make sense to be able to disconnect the client function and the server function individually.
 
 ----
 
@@ -174,3 +175,14 @@ Gets the signal strength of the router when connected to it, or of an access poi
 
 ####Comments
 * `gw`: I'd be in favour of scrapping this? I wonder how often it'd be used, and `.scan` should do this for you (although it would obviously return other access points too). If `getIP` is being renamed to something more generic like `networkInterfaces`, the data could go in there too.
+
+----
+
+#Design Questions
+
+## How to save state for a WiFi instance?
+We are now looking towards low-level design.  The goal here is to make a new library called `wifi` that can then be created with `require("wifi")`.  However, is this the right thing?  Should `wifi` not be a class that we can create with `new WiFi()` so that we can save state within it?
+
+Here is my thinking.  For many of the methods, we will be changing the state of our WiFi instance.  For example, when we call `connect(myFunc)` ... we need to save the reference to the `myFunc` function so that when we do connect, the function can be called.  The way we had been saving this was as C language globals that hold JsVar references.   However I'm thinking that is wrong.  Given that we now have a variable (I think) that is an instance of a `WiFi` ... can't we hang these callbacks off this variable as hidden properties?
+
+This is where we need `gw` to assist.
