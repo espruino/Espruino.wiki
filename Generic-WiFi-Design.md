@@ -109,6 +109,7 @@ Stops an access point.
 
 ####Comments
 * `gw` : Does it make sense to just have `disconnect` - which stops the AP and/or disconnects from whatever it was connected to? Seems strange having to have 2 functions that do almost the same thing but in different circumstances.
+* `bluebie`: the ESP8266 can be connected to an AP while also producing it's own AP, so it does make sense to be able to disconnect the client function and the server function individually.
 
 ----
 
