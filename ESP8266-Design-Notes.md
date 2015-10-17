@@ -1,6 +1,8 @@
 ESP8266 Espruino Design Notes
 =============================
 
+The contents of this page has mostly been moved to https://github.com/espruino/EspruinoDocs/blob/master/boards/Esp8266_12.md
+
 This page contains a number of random design notes for the esp8266 port of espruino.
 
 Flash map and access
