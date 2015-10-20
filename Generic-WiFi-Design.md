@@ -186,3 +186,7 @@ We are now looking towards low-level design.  The goal here is to make a new lib
 Here is my thinking.  For many of the methods, we will be changing the state of our WiFi instance.  For example, when we call `connect(myFunc)` ... we need to save the reference to the `myFunc` function so that when we do connect, the function can be called.  The way we had been saving this was as C language globals that hold JsVar references.   However I'm thinking that is wrong.  Given that we now have a variable (I think) that is an instance of a `WiFi` ... can't we hang these callbacks off this variable as hidden properties?
 
 This is where we need `gw` to assist.
+
+`gw` I just posted [this response](https://github.com/espruino/Espruino/issues/589#issuecomment-149490096) to what I think is the same question on the issue tracker? Stick it in a variable in `hiddenRoot`, and make a `esp8266GetWiFiVar()` function to get it - then it can always be optimised later.
+
+Definitely you should avoid keeping JsVar pointers wherever possible as it's just asking for bugs to creep in. It's also using our precious RAM :)  
