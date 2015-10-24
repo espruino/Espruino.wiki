@@ -1,4 +1,4 @@
-The in-line code documentation of jswrap processing can be found in `scrtips\common.py` and should be consulted and referenced as the master source of truth.
+The in-line code documentation of jswrap processing can be found in `scripts\common.py` and should be consulted and referenced as the master source of truth.
 
 When we build Espruino, we are writing a set of C language functions.  In our JavaScript world, we may wish to define global JavaScript objects, functions, properties and other components which map to these C language capabilities.
 
@@ -114,6 +114,17 @@ To invoke the function, we need an instance of the class.  For example:
 
 ####type = function
 
+A definition type of `function` exposes a global function that is not instance specific.  
+This definition requires that `name` and `generate` properties also be present.  For example:
+
+    /*JSON{
+      "type":     "function",
+      "name":     "myFunction",
+      "generate": "jswrap_myFunction"
+    }*/
+
+The function defined here can be invoked without an object reference.
+
 ####type = variable
 
 This modifier defines a global variable.  This definition requires that `name` and `generate` also be supplied.
@@ -177,8 +188,8 @@ This modifier defines a function that will be invoked during destruction.  This 
 ----
 
 ##Designing and coding wrapped functions
-Since wrapped functions need global exposure, it is recommended that care be taken that there be no naming collisions.  A naming convention used by Espruino is strongly recommended to be followed.
+Since wrapped functions need global exposure, it is recommended that care be taken that there be no naming collisions.  A naming mechanism used by Espruino is required to be followed.
 
-File names that contain wrapping definitions should be named `jswrap_<name>`.
+File names that contain wrapping definitions must be named `jswrap_<name>`.
 
 Functions exposed by wrapping should be named `jswrap_<ClassName>_<methodName>`.
