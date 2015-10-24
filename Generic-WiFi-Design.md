@@ -117,6 +117,7 @@ Call the callback with the name of the currently connected access point. The cal
 ####Comments
 * `Kolban`: What should be included in the response data?
 * `gw`: Unsure. Maybe it makes sense to merge this and `getConnectedDevices`?
+* `tve`: I think this should return as much info as there is, and in particular, give good information about the connectivity. Here are some use-cases, which could also be resolved using a wifi-state-change callback: am I connected, i.e. have an IP and everything I need? How can I tell that I'm connected but am not getting an IP? How can I tell that I got disconnected and maybe either need to scan for a different AP or start my own AP so the user can reconfigure me? This call could also return signal strength and eliminate the need for a separate rssi call. 
 
 ----
 
