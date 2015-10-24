@@ -13,6 +13,17 @@ Before we go deep into design thoughts, it is always good to see what others hav
 * Others???
 
 Also, please bear in mind that WiFi/Ethernet/GSM aren't the only ways to connect to the net. I'm pretty sure Thread/6LoWPAN will be getting extremely popular soon, and it'd be good to have an API for that which behaves in a similar way.
+
+#### Comments
+
+Something important to me (@tve) is wireless operation of Espruino, meaning that I should just have to apply power and then be able to point the IDE at it and start using it, without hooking up any wires (usb/serial). To me what this implies is:
+- unless otherwise configured, the wifi comes up automatically at power-up
+- unless otherwise configured, the wifi has self-configuration fall-backs (see below) so the user can regain control when the Wifi connection fails
+- unless otherwise configured, the interactive loop has a listener on wifi
+
+In terms of fall-back, what I've implemented in esp-link, which seems to work pretty well, is that the device tries to connect to the last AP at boot, and if that does not succeed in 20 seconds, it starts an AP to which the user can connect in order to scan wifi and find an AP. Once connected to an AP, the device drops its own AP after 20 seconds. Starting the AP after 20 seconds only happens on power-up for security and power consumption reasons (i.e. it doesn't happen if the AP just disappears).
+
+The above type of logic could be implemented in JS, but only if there is a way to lock some start-up code into the device that does not go away when new apps are loaded via the IDE, etc.
  
 ----
 
@@ -27,6 +38,7 @@ Initialise WiFi, or turn it off. That could be handy?
 
 * `gw`: `setMode` was suggested here - I think something like that makes more sense?
 * `rakeshpai`: I'd suggest not exposing this, maybe? I think espruino knows enough about whether the WiFi radio needs to be powered or not (using `.createAP` or `.disconnect` or similar methods), and should decide on the user's behalf. This would make it easier to use, and potentially result in power savings. Just thinking out loud.
+* `tve`: I definitely need to be able to control the wifi power state, and it should have more than just an on/off state. Wifi can be put into low power state using the DTIM intervals, but that reduces bandwidth and increases latency. Sensors that communicate sporadically need to be able to turn wifi off for power conservation. This may also be a good place to configure whether wifi should come on at boot time (default) or not.
 
 ----
 
@@ -127,6 +139,7 @@ Example: `wifi.createAP("ESP123","HelloWorld",5,"w­pa2_psk",print)`
 * `gw`: My preference is an object too - with sensible defaults (is there a channel that can be used legally in all regions? 5?)
 * `rakeshpai`: We'd need a corresponding method to stop the AP as well. Symmetric sounding names might be a good idea, ala `startAP` and `stopAP`. Also, +1 for object. There are other properties we can set when creating an AP ([example](https://github.com/esp8266/Arduino/issues/76)), and having them as positional arguments would make it difficult to use.
 * `Kolban` - 2015-10-23 - Function named `createAP`.
+* `tve` documentation for this needs to indicate that the channel is only used when in AP-only mode, when running in AP+STA mode the STA side dictates the channel
 
 ----
 
@@ -138,16 +151,18 @@ Stops an access point.
 ####Comments
 * `gw` : Does it make sense to just have `disconnect` - which stops the AP and/or disconnects from whatever it was connected to? Seems strange having to have 2 functions that do almost the same thing but in different circumstances.
 * `bluebie`: the ESP8266 can be connected to an AP while also producing it's own AP, so it does make sense to be able to disconnect the client function and the server function individually.
+* `tve` being able to control STA and AP separately is important: it allows the AP to brought up to configure the STA side, connect, and then drop the AP once the STA side is happy
 
 ----
 
 ###getConnectedDevices
 `wifi.getConnectedDevices(function(err, devices) { ... });`
 
-If if AP mode (with wifi.createAP), call the callback with the second argument as an array of { ip, mac } objects - one for each connected device.
+If in AP mode (with wifi.createAP), call the callback with the second argument as an array of { ip, mac } objects - one for each connected device.
 
 ####Comments
 * `Kolban`: I am not a fan of the name of the function.  I would suggest something like `getConnectedStations` as it aren't __devices__ which connect to access points but rather __stations__.
+* `tve`: I agree with Kolban: either getConnectedStations, getConnectedClients, or getClients
 
 ----
 
@@ -186,6 +201,7 @@ The callback is called with err==null on success.
 
 * `rakeshpai`: I'd vote against having this method, and rolling the configuration into the arguments accepted by `.createAP` or `.connect` methods instead.
 * `gw`: interesting. It'd still be nice to be able to force DHCP, but I guess a connect to the same AP without a disconnect first could do that. We also need to think about Ethernet/GSM, but I guess `connect` could work in those cases too.
+* `tve`: something missing from the above is the ability to set the hostname used in the DHCP registration
 
 ----
 
@@ -209,6 +225,7 @@ Gets the signal strength of the router when connected to it, or of an access poi
 
 ####Comments
 * `gw`: I'd be in favour of scrapping this? I wonder how often it'd be used, and `.scan` should do this for you (although it would obviously return other access points too). If `getIP` is being renamed to something more generic like `networkInterfaces`, the data could go in there too.
+* `tve`: I'm very keen on this for troubleshooting reasons, it's very painful to place or troubleshoot sensors when you have no idea how well they're able to communicate
 
 ----
 
