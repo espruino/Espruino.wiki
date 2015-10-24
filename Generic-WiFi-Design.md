@@ -51,6 +51,14 @@ The callback is called with err==null on success. Could maybe also return the IP
 
 ####Implementation
 
+An option called `autoConnect` has been added to the `options`.
+
+* `autoConnect` - A boolean value.  When `true`, a reconnect to the supplied access point
+will be performed each time the ESP8266 boots.  When `false`, reconnection to the access point will not
+be attempted when the device boots.  When not set, the current `autoConnect` settings will be
+maintained.
+
+
 | Date       | Note                       |
 | ---------- | -------------------------- |
 | 2015-10-23 | First pass implementation. |

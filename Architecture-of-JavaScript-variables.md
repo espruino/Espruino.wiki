@@ -13,6 +13,12 @@ We can also create a new object using `jspNewObject()` or from
 
 To create an array we use `jsvNewWithFlags(JSV_ARRAY)`.
 
+| Data type | Constructor        |
+| --------- | ------------------ |
+| String    | jsvNewFromString   |
+| int       | jsvNewFromInteger  |
+| bool      | jsvNewFromFromBool |
+
 ####Creating an object and adding properties
 We can create an object variable with `jspNewObject()`.  Next we can add properties to that object with
 
@@ -70,6 +76,15 @@ Consider the notion of a JsVar that represents a function.  How can we invoke th
     jsiQueueEvents(NULL, jsGotIpCallback, params, 2);
 
 #Key Functions by category
+##Objects
+* jsvIsObject
+* jsvObjectGetChild
+* jsvObjectSetChild
+* jsvObjectSetChildAndUnLock
+* jsvRemoveChild
+* jsvRemoveAllChildren
+* jsvRemoveNamedChild
+
 ##Strings
 
 * jsvAppendStringVar
