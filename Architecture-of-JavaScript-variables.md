@@ -24,6 +24,28 @@ Part of the concept of variables are references and locks.   References are the 
 
 **Q - Kolban 2015-10-05**: When a variable is created, is it locked?
 
+###Tracing variables
+
+A function called `trace()` is supplied that provides a trace of the variables currently in scope.  The `trace` function can also take a parameter which is a parent variable and it and all its children will be traced.
+
+An example of a line from a trace entry looks as follows:
+
+    #6[r1,l2] Name String [2 blocks] "timers"        #8[r2,l1] Array(0) [ ]
+
+###Hidden variables
+
+The special variable called `globals` is a JavaScript object that serves as the root of all variables.  It contains a special entry called "`\xFF`" which is used to be the holder of hidden variables.  They are hidden as they are otherwise not accessible with prior knowledge.
+
+Among the architected hidden variables we have:
+
+* `history` - History of commands executed
+* `HttpS` - HTTP Servers
+* `modules` - Loaded/accessed modules
+* `net` - Networks
+* `timers` - Active timers
+* `watches` - Active interrupt watches
+
+
 ####Invoking functions passed as variables
 Consider the notion of a JsVar that represents a function.  How can we invoke that function from within our C code?  The answer is to use the `jsiQueueEvents()` call.   Here is an example invoking the function referenced by the JsVar variable called `jsGotIpCallback` which takes two parameters:
 

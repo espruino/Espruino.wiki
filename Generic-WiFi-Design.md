@@ -37,6 +37,13 @@ Connect to the given access point. The `options` could be an object extra stuff 
 
 The callback is called with err==null on success. Could maybe also return the IP?
 
+####Implementation
+
+| Date       | Note                       |
+| ---------- | -------------------------- |
+| 2015-10-23 | First pass implementation. |
+
+
 ####Comments
 * `Kolban`: When should the callback occur?  Choices include when connected or when connected AND ready for use?
 * `Sameh Hady`: I guess callback should occur once connected and ready. ( My vote )
@@ -53,10 +60,16 @@ Disconnect from an access point (assumes a previous `connect()`).
 
 `wifi.disconnect(function(err) { ... });`
 
+####Implementation
+
+| Date       | Note                       |
+| ---------- | -------------------------- |
+| 2015-10-23 | First pass implementation. |
+
 ----
 
 ###getAPs
-`wifi.getAPs(function(err, aps) { ... });`
+`wifi.scan(function(err, aps) { ... });`
 
 Call the callback with a list of discovered access points, of the form aps = [ { ssid, enc, signal_strength, mac_address } ].
 
@@ -64,6 +77,12 @@ The callback is called with err==null on success.
 
 * `err` - Error indication.
 * `aps` - Array of objects, one per found access point.
+
+####Implementation
+
+| Date       | Note                       |
+| ---------- | -------------------------- |
+| 2015-10-23 | First pass implementation. |
 
 ####Comments
 * `tve`: Should this be called `scan` as opposed to `getAPs`?
@@ -93,6 +112,12 @@ Call the callback with the name of the currently connected access point. The cal
 Create an access point with the given ssid, key, channel, and encoding. Encoding can be 0, undefined, "open", "wep", "wpa_psk", "wpa2_psk" or "wpa_wpa2_psk".
 
 Example: `wifi.createAP("ESP123","HelloWorld",5,"w­pa2_psk",print)`
+
+####Implementation
+
+| Date       | Note                       |
+| ---------- | -------------------------- |
+| 2015-10-23 | First pass implementation. |
 
 ####Comments
 * `Kolban`: I had thought that a good name would have been `becomeAP` but I think I am now liking `createAP` better.
@@ -129,6 +154,12 @@ If if AP mode (with wifi.createAP), call the callback with the second argument a
 Call the callback with the current address details: `{ip:string, mac:string, ...?}`
 
 The callback is called with err==null on success.
+
+####Implementation
+
+| Date       | Note                       |
+| ---------- | -------------------------- |
+| 2015-10-23 | First pass implementation. |
 
 
 ####Comments
