@@ -13,6 +13,21 @@ We can also create a new object using `jspNewObject()` or from
 
 To create an array we use `jsvNewWithFlags(JSV_ARRAY)`.
 
+####Creating an object and adding properties
+We can create an object variable with `jspNewObject()`.  Next we can add properties to that object with
+
+    jsvObjectSetChild(parentObject, "<propertyName>", childJsVar)
+
+The return from `jsvObjectSetChild` is itself the value of the `childJsVar` which means that if we need, we can unlock a dynamically constructed child.  For example:
+
+    jsvUnLock(
+      jsvObjectSetChild(
+        parentObject,
+        "<propertyName>",
+        jsvNewFromString("<my value>")
+      )
+    );
+
 ####Content access
 Since a JsVar is a "container" for data, we may wish to access the content of those variables.  We can do so using accessor functions such as `jsvGetInteger`.
 
