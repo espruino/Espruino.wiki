@@ -140,6 +140,7 @@ Example: `wifi.createAP("ESP123","HelloWorld",5,"w­pa2_psk",print)`
 * `rakeshpai`: We'd need a corresponding method to stop the AP as well. Symmetric sounding names might be a good idea, ala `startAP` and `stopAP`. Also, +1 for object. There are other properties we can set when creating an AP ([example](https://github.com/esp8266/Arduino/issues/76)), and having them as positional arguments would make it difficult to use.
 * `Kolban` - 2015-10-23 - Function named `createAP`.
 * `tve` documentation for this needs to indicate that the channel is only used when in AP-only mode, when running in AP+STA mode the STA side dictates the channel
+* `tve`: this is missing some args about the IP addresses. If we want to keep it simple (my vote) I'd add an options hash (to make it expandable) and only support a `subnet_cidr` field, this would allow the user to set a subnet, have the device pick the first address for itself, and run dhcp to assign the rest to clients that connect. If nothing is specified, the device picks the default subnet `192.168.4.0/24` (random suggestion based on esp8266 default).
 
 ----
 
