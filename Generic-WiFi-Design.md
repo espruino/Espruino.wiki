@@ -52,6 +52,7 @@ The callback is called with err==null on success. Could maybe also return the IP
 * `Sameh Hady`: Maybe an option to set auto connect true or false
 * `rakeshpai`: I think the callback should be called only when it's ready. If we want intermediate states, we could make `.connect` return an event emitter, to which we can add listeners. Eg: `wifi.connect(...).on('...', function() { ... })`
 * `gw`: My vote is for connected only too. Maybe `wifi` itself should emit DHCP/etc events. See `rakeshpai`'s comments on `setIP` - maybe that could be removed and merged in here? Does that work nicely when we also consider connecting via Ethernet?
+* `Kolban` - 2015-10-23 - Callback occurs when ready for work (i.e. connected and IP allocated).
 
 ----
 
@@ -68,7 +69,7 @@ Disconnect from an access point (assumes a previous `connect()`).
 
 ----
 
-###getAPs
+###scan
 `wifi.scan(function(err, aps) { ... });`
 
 Call the callback with a list of discovered access points, of the form aps = [ { ssid, enc, signal_strength, mac_address } ].
@@ -89,6 +90,7 @@ The callback is called with err==null on success.
 * `Sameh Hady`: Vote for `scan`
 * `rakeshpai`: +1 for `scan`. We could consider `.rssi` instead of `signal_strength`, if it won't be confusing. Also, maybe `.mac` instead of `.mac_address`?
 * `gw`: ok, scan sounds good. The existing JS module uses `ssid/enc/signal/mac` and has done for a while. Is `signal` less confusing and shorter?
+* `kolban` - 2015-10-23 - Function named `scan`.
 
 ----
 
@@ -124,6 +126,7 @@ Example: `wifi.createAP("ESP123","HelloWorld",5,"w­pa2_psk",print)`
 * `Kolban`: My vote would be an object of properties as opposed to positional parameters.
 * `gw`: My preference is an object too - with sensible defaults (is there a channel that can be used legally in all regions? 5?)
 * `rakeshpai`: We'd need a corresponding method to stop the AP as well. Symmetric sounding names might be a good idea, ala `startAP` and `stopAP`. Also, +1 for object. There are other properties we can set when creating an AP ([example](https://github.com/esp8266/Arduino/issues/76)), and having them as positional arguments would make it difficult to use.
+* `Kolban` - 2015-10-23 - Function named `createAP`.
 
 ----
 
