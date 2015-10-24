@@ -138,6 +138,14 @@ Example: `wifi.createAP("ESP123","HelloWorld",5,"w­pa2_psk",print)`
 
 ####Implementation
 
+The implementation is:
+
+`wifi.createAP(ssid [,password] [,options] [,callback])`
+
+The options currently defined are:
+
+* `authMode` - The authentication mode to use.  Can be one of `open`, `wpa2`, `wpa` or `wpa_wpa2`.
+
 | Date       | Note                       |
 | ---------- | -------------------------- |
 | 2015-10-23 | First pass implementation. |
