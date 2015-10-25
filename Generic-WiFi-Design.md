@@ -39,6 +39,8 @@ Initialise WiFi, or turn it off. That could be handy?
 * `gw`: `setMode` was suggested here - I think something like that makes more sense?
 * `rakeshpai`: I'd suggest not exposing this, maybe? I think espruino knows enough about whether the WiFi radio needs to be powered or not (using `.createAP` or `.disconnect` or similar methods), and should decide on the user's behalf. This would make it easier to use, and potentially result in power savings. Just thinking out loud.
 * `tve`: I definitely need to be able to control the wifi power state, and it should have more than just an on/off state. Wifi can be put into low power state using the DTIM intervals, but that reduces bandwidth and increases latency. Sensors that communicate sporadically need to be able to turn wifi off for power conservation. This may also be a good place to configure whether wifi should come on at boot time (default) or not.
+* `Kolban` - 2015-10-24 - On an ESP8266, what is the underlying SDK API that might be used to
+affect power?
 
 ----
 
@@ -162,9 +164,16 @@ The options currently defined are:
 ----
 
 ###stopAP
-`wifi.stopAP(function() { ... })`
+
+Stop being an access point.
+
+`wifi.stopAP(function(err) { ... })`
 
 Stops an access point.
+
+| Date       | Note                       |
+| ---------- | -------------------------- |
+| 2015-10-23 | First pass implementation. |
 
 ####Comments
 * `gw` : Does it make sense to just have `disconnect` - which stops the AP and/or disconnects from whatever it was connected to? Seems strange having to have 2 functions that do almost the same thing but in different circumstances.
@@ -181,6 +190,10 @@ If in AP mode (with wifi.createAP), call the callback with the second argument a
 ####Comments
 * `Kolban`: I am not a fan of the name of the function.  I would suggest something like `getConnectedStations` as it aren't __devices__ which connect to access points but rather __stations__.
 * `tve`: I agree with Kolban: either getConnectedStations, getConnectedClients, or getClients
+* `Kolban` - 2015-10-24 - Examining this item in more detail, my vote is not to have a callback but simply
+to return the values.  However, before we go down that route, was there a reason that we had a callback?
+In the ESP8266, we can get this data without a callback but that may not be true for other devices and
+since we want this interface to be generic ...
 
 ----
 
@@ -203,6 +216,10 @@ The callback is called with err==null on success.
 * `gw`: The suggestion is that this is generic (in all but name), returning all that info. Choice of name is because that's what is currently implemented, but it could be changed. If it were changed I think there must be something more informative than `info` though. Probably needs to be `getX` to mirror a `setX` too.
 * `rakeshpai`: Node uses `[os.networkInterfaces](https://nodejs.org/api/os.html#os_os_networkinterfaces)`, which could be interesting. We'd need to use a plural, since the hardware can be on multiple networks simultaneously, eg. acting as both a station and an AP. Also, would this need to be an asynchronous call? (It might be best to keep it async for compatibility though.)
 * `gw`: yep, it'd need to be async to also work on other devices (like ESP8266 via AT commands). Interesting about multiple interfaces, but IMO in terms of name, `networkInterfaces` isn't really very obvious, and what would the `setter` version be? I'd say 95% of the time people will just use this to get the IP, so it'd be nice to make it easy to use for that case.
+* `Kolban` - 2015-10-24 - Is there a reason that this function is defined to have a callback function?
+This appears to be a function that could simply return the result but I want to validate that there
+isn't some good reason a callback was chosen (for example because a callback might be necessary for
+other boards).
 
 ----
 
@@ -220,6 +237,9 @@ The callback is called with err==null on success.
 * `rakeshpai`: I'd vote against having this method, and rolling the configuration into the arguments accepted by `.createAP` or `.connect` methods instead.
 * `gw`: interesting. It'd still be nice to be able to force DHCP, but I guess a connect to the same AP without a disconnect first could do that. We also need to think about Ethernet/GSM, but I guess `connect` could work in those cases too.
 * `tve`: something missing from the above is the ability to set the hostname used in the DHCP registration
+* `Kolban` - 2015-10-24 - Can anyone think of a reaspm where we might want to set an IP at a later time
+than we create an Access Point connection or when we become an access point ourselves?  If not, then
+I think I'm seeing that this should be an option on the `connect` and `createAP` functions. 
 
 ----
 
@@ -233,6 +253,7 @@ Example: `wifi.setDNS(["8.8.8.8", "8.8.4.4"]);
 ####Comments
 * `rakeshpai`: Not entirely sure about where this method should exist. Is `wifi` even the right place? Also, should this method exist at all, or should this just be part of the config required to start a connection?
 * `gw`: I'd vote for sticking it as an option in `connect` - or if we're keeping `setIP` to put it in there - after all, chances are if you're setting DNS you want it set alongside IP/Gateway/etc.
+* `Kolban` - 2015-10-24 - I'm also thinking that this seems to apply to the `connect` function.
 
 ----
 
@@ -244,6 +265,8 @@ Gets the signal strength of the router when connected to it, or of an access poi
 ####Comments
 * `gw`: I'd be in favour of scrapping this? I wonder how often it'd be used, and `.scan` should do this for you (although it would obviously return other access points too). If `getIP` is being renamed to something more generic like `networkInterfaces`, the data could go in there too.
 * `tve`: I'm very keen on this for troubleshooting reasons, it's very painful to place or troubleshoot sensors when you have no idea how well they're able to communicate
+* `Kolban` - 2015-10-24 - It appears that if we ask for a list of access points using `scan` we get the
+rssi value.  Would this cover a need to get it for the one currently being used?
 
 ----
 
