@@ -120,6 +120,13 @@ To determine if an object contains a named property, execute `jsvObjectGetChild`
 ####Working with Strings
 It is not uncommon to want to get at the NULL terminated C string value of a String JsVar.  To achieve this execute a `jsvGetString` with a buffer sufficiently large to hold the result.
 
+Although we commonly think of strings as a sequence of characters meant for human input or output, within Espruino, we should also consider a string as a sequence of un-interpreted bytes.  This can be synonymous with a byte array in other languages.  With that in mind we have some useful byte manipulation routines including:
+
+* jsvAppendStringBuf - Append a byte array into our existing JsVar String.
+* jsvGetString - Retrieve the buffer of bytes.
+* jsvGetStringLength - Determine how big is the buffer of bytes.
+* jsvSetString - Replace the content of a buffer of bytes.  Buffer must be exact same size.
+
 #Key Functions by category
 ##Objects
 * jsvIsObject
@@ -132,14 +139,16 @@ It is not uncommon to want to get at the NULL terminated C string value of a Str
 
 ##Strings
 
+* jsvAppendString - Append a C NULL terminated string
+* jsvAppendStringBuf - Append a fixed length buffer of bytes
 * jsvAppendStringVar
 * jsvAppendStringVarComplete
 * jsvAsString
 * jsvCompareString
 * jsvGetConstString
-* jsvGetString
+* jsvGetString - Retrieve a buffer of bytes
 * jsvGetStringIndexOf
-* jsvGetStringLength
+* jsvGetStringLength - Determine the length of a buffer of bytes
 * jsvGetCharInString
 * jsvNewFromStringVar
 * jsvNewFromString - Create a JsVar from a string.
@@ -151,7 +160,7 @@ It is not uncommon to want to get at the NULL terminated C string value of a Str
 * jsvIsStringEqualOtStartsWith
 * jsvIsStringEqual
 * jsvIsStringEqualAndUnlock
-* jsvSetString
+* jsvSetString - Replace the content of a buffer of bytes.  Buffer must be exact same size.
 * jsvStringTrimRight
 
 ##Booleans

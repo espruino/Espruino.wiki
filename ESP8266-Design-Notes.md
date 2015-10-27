@@ -62,3 +62,30 @@ GPIO Pins
 The esp8266 GPIO pins support totem-pole and open-drain outputs, and they support a weak internal pull-up resistor (in the 20KOhm-50KOhm range). The Espruino D0 through D15 pins map directory to GPIO0 through GPIO15 on the esp8266. Remember that GPIO6 through GPIO11 are used for the external flash chip and are therefore not really available. Also, gpio0 and gpio2 must be pulled-up at boot and gpio15 must be pulled-down at boot.
 
 The current implementation does not support hardware PWM as the timers are used elsewhere. The esp8266 ADC function is available on any pin (D0-D15) but really uses a separate pin on the esp8266 (this should probably be changed to an A0 pin?).
+
+Networking
+----------
+The ESP8266 board implements the `JsNetwork` contract of core Espruino.  What this means is that ESP8266 implements the following exposed functions:
+
+* int accept(JsNetwork *net, int serverSocket)
+* bool checkError(JsNetwork *net)
+* void closeSocket(JsNetwork *net, int socket)
+* int createSocket(JsNetwork *net, uint32_t ipAddress, unsigned short port)
+* void gethostbyname(JsNetwork *net, char *hostName, uint32_t *ipAddress)
+* void idle(JsNetwork *net)
+* int recv(JsNetwork *net, int socket, void *buffer, size_t length) 
+* int send(JsNetwork *net, int socket, void *buffer, size_t length)
+
+To understand these functions, we need to realize that Espruino thinks in terms of a logical concept called a "socket".  A socket is simply an integer key value that is used to represent a network connection.  For example, imagine an ESP8266 connected via TCP to a partner ... within Espruino, that whole connection is represented by its socket identifier and if we wish to send data to that partner, Espruino would execute a `send()` to that socket.  Since the socket identifier is returned from a call to `createSocket` this shields Espruino from the internal details.  All Espruino sees is the socket identifier (often called a socket handle).  It is assumed that the implementation of `createSocket` maintains what ever state is needed so that subsequent references to the socket identifier result in the correct communications with the correct partner.
+
+In ESP8266 land, there is no concept of a socket.  Instead, ESP8266 works with the notion of a `struct espconn` to hold the state of a connection.  And it is here that we can now delve into the implementation of the ESP8266 board functions.
+
+Within `libs/network/esp8266/network_esp8266.c` we have the core implementation.  The primary story here is that we have a structure called `struct socketData`.  An instance of this contains details of a connection currently active from the ESP8266.  There is an array of these structures stored in the local static called `socketArray`.  There will be an element in this array for each active Espruino logical socket.  For example, if Espruino asks for a new socket with a call to `createSocket`, ESP8266 will find an un-used element in the `socketArray` and associate that element with the socket identifier that is returned.  When subsequent calls come back in which refer to the same socket identifier, that is mapped back to the same `socketArray` element and we now have achieved the concept of a one-to-one mapping between an Espruino Socket and a `struct socketData`.   Contained within the `struct socketData` is the `struct espconn` which is used be the ESP8266 SDK to own a connection to a partner.
+
+Since Espruino calls into the network layer and there is never an instance where the network layer calls "out" to Espruino, we have to do some work to accommodate that model.  For example, when data arrives from a TCP partner, our logic has to squirrel away that data so that, in the future, when Espruino issues a `recv()` request on the socket, the data that was previously supplied is made available.  Similarly, the `send()` request causes a send of data only if we are not already in the process of sending.  This brings us to some interesting semantics of `send()` and `recv()`.
+
+When Espruino calls `send()` it is effectively saying "Please send this buffer of data of this specific size and tell me how much you actually sent".   Pause on that a moment and think about it.  With this interesting semantic, the ESP8266 can send all, some or ... none of the data.  Sending less than the full amount is NOT considered an error ... instead, it basically asks Espruino to try and send again in the future and maybe we will be able to send more.
+
+The `recv()` call is similar.  When invoked from Espruino, it is effectively asking "Do you have any data that I can assume?  If so, fill in this buffer and tell me how much you supplied".  Again, this can fill in all, some or none of the buffer supplied as a function of data it has previously received.  As you can imagine, there are many permutations here.  It is important to note that Espruino is effectively polling the ESP8266 environment all the time saying:  Any data now?  How about now?  Any here?  Now?  This means that we have to be as efficient as sensibly possible in determining that we have no data.
+
+Imagine that a partner has sent data to the ESP8266.  This means that the ESP8266 has to remember that data until Espruino has issued a `recv()` and it is all consumed (there might be many `recv()` calls needed to consume it all).  To achieve this, when the data arrives at ESP8266 a memory buffer if allocated to hold that data.  Currently it is a malloc() buffer that is *not* particularly well managed and can be the source of dramatic future improvement.   
