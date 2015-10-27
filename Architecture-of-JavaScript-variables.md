@@ -45,7 +45,7 @@ Part of the concept of variables are references and locks.   References are the 
 
 **Q - Kolban 2015-10-05**: When a variable is created, is it locked?
 
-###Tracing variables
+####Tracing variables
 
 A function called `trace()` is supplied that provides a trace of the variables currently in scope.  The `trace` function can also take a parameter which is a parent variable and it and all its children will be traced.
 
@@ -53,7 +53,7 @@ An example of a line from a trace entry looks as follows:
 
     #6[r1,l2] Name String [2 blocks] "timers"        #8[r2,l1] Array(0) [ ]
 
-###Hidden variables
+####Hidden variables
 
 The special variable called `globals` is a JavaScript object that serves as the root of all variables.  It contains a special entry called "`\xFF`" which is used to be the holder of hidden variables.  They are hidden as they are otherwise not accessible with prior knowledge.
 
@@ -67,6 +67,45 @@ Among the architected hidden variables we have:
 * `watches` - Active interrupt watches
 
 
+####Iteration
+Consider an array.  It is obvious that an array can be iterated over.  It has some number of entries within it
+and we can imagine getting the 1st, getting the 2nd and so on.  However, the same is also true for objects.
+If we think of an object as a collection of properties then we might ask for the 1st property, the 2nd property and
+so on.  Unlike arrays which have a well defined content order, the order of retrieval of properties in an object
+is no assured.  The best we can say is that we can iterate over all of them.  Next think of a String.  It is a
+sequential collection of characters.  It makes sense to get the 1st character, the 2nd character and so on and hence
+it too has a semantic for iteration.
+
+To generalize each of these, Espruino provides a general variable iterator mechanism.  When we iterate over something
+it is important to think of the iteration as having a state.  We might want to ask questions like "do we have anything
+further to retrieve" or "get me the next value".  Both of these are iterable concepts.
+
+The `JsvIterator` C structure represents such an iteration.  For example, given a JsVar object called "myVar" we
+can start iterating over it with:
+
+    jsvIteratorNew(&myIterator, myVar)
+
+To determine if there is a value to retrieve, we can call:
+
+    jsvIteratorHasElement(&myIterator)
+
+To get the current iterator value within the source object, we can call:
+
+    jsvIteratorGetValue(&myIterator)
+
+or to get the key for the value:
+
+    jsvIteratorGetKey(&myIterator)
+
+to move to the next element in the variable, we can call:
+
+    jsvIteratorNext(&myIterator)
+
+finally, when we are finished iterating, we can release resources with:
+
+    jsvIteratorFree(&myIterator)
+
+
 ####Invoking functions passed as variables
 Consider the notion of a JsVar that represents a function.  How can we invoke that function from within our C code?  The answer is to use the `jsiQueueEvents()` call.   Here is an example invoking the function referenced by the JsVar variable called `jsGotIpCallback` which takes two parameters:
 
@@ -74,6 +113,12 @@ Consider the notion of a JsVar that represents a function.  How can we invoke th
     params[0] = jsvNewFromInteger(eventType);
     params[1] = details;
     jsiQueueEvents(NULL, jsGotIpCallback, params, 2);
+
+####Working with objects
+To determine if an object contains a named property, execute `jsvObjectGetChild` and see what is returned.  Remember to `jsvUnLock` it when done.
+
+####Working with Strings
+It is not uncommon to want to get at the NULL terminated C string value of a String JsVar.  To achieve this execute a `jsvGetString` with a buffer sufficiently large to hold the result.
 
 #Key Functions by category
 ##Objects
@@ -114,3 +159,9 @@ Consider the notion of a JsVar that represents a function.  How can we invoke th
 * jsvGetBool
 * jsvIsBoolean
 * jsvNewFromBool
+
+##Arrays
+* jsvGetArrayIndexOf
+* jsvGetArrayItem
+* jsvGetArrayItems
+* jsvGetArrayLength

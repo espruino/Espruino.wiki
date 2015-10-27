@@ -59,6 +59,8 @@ An option called `autoConnect` has been added to the `options`.
 will be performed each time the ESP8266 boots.  When `false`, reconnection to the access point will not
 be attempted when the device boots.  When not set, the current `autoConnect` settings will be
 maintained.
+* `dnsServers` - An array of dotted decimal IP addresses.  These servers will be used as the
+servers for DNS resolution (if supplied).
 
 
 | Date       | Note                       |
