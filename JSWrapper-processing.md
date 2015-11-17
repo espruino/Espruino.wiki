@@ -41,6 +41,13 @@ The optional properties `params`, `return` and `return_object` are used to auto 
 
     ["<Parameter Name>", "<Variable type>", "<Description>"]
 
+The variable type can be any one of the following:
+
+* `JsVar`
+* `pin`
+* `float`
+* ... others ...
+
 The `return` is a property that describes the return type for the wrapper used for documentation generation.  It is an array of the format:
 
     ["<Variable Type>", "<Description>"]

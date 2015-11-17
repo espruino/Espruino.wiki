@@ -16,6 +16,7 @@ There are instances where the state of a pin is automatically defined.  For exam
 * jshSetPinStateIsManual - Set the pin state of a pin
 * jshGetPinStateIsManual - Get the pin state of a pin
 
+----
 
 ###Interrupt Handling
 
@@ -28,6 +29,30 @@ The implementation of `jshPushIOWatchEvent` creates an IO Event and adds it to t
 Within the `jshIdle` processing loop, an examination is made of IO events in the IO event queue.  If there are events waiting to be processed, they are handled there.  When a watch event is detected, the function that was originally defined by the `setWatch` call is invoked.
 
 There are a myriad of additional details in play but at a high level, this is the core set of concepts.
+
+----
+
+###Pulse Width Modulation, PWM and Analog Output
+
+Pulse Width Modulation (PWM) also known as "Analog Output" is the notion that we can create a PWM signal from an Espruino environment.  The JavaScript wrapper for this is contained in `jswrap_io.c` which parses JavaScript level data and then invokes a board specific handler.  That board specific handler is called `jshPinAnalogOutput` and implemented in a board specific manner.  The signature of the implementation is:
+
+    JshPinFunction jshPinAnalogOutput(
+       Pin pin,
+       JsVarFloat value,
+       JsVarFloat freq,
+       JshAnalogOutputFlags flags); 
+
+The parameters need some explanation.
+
+* `pin` - The pin to be used for PWM output.
+* `value` - The value to output between 0.0 and 1.0.
+* `freq` - The period/frequency of the width of the pulse.  If the value of `freq` is <= 0, then the default frequency is used.
+* `flags` - One of the following:
+* - `JSAOF_NONE` - No special flags.
+* - `JSAOF_ALLOW_SOFTWARE` - May use software PWM.
+* - `JSAOF_FORCE_SOFTWARE` - Must use software PWM.
+
+----
 
 ###Previous
 

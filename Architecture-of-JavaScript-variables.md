@@ -120,12 +120,29 @@ To determine if an object contains a named property, execute `jsvObjectGetChild`
 ####Working with Strings
 It is not uncommon to want to get at the NULL terminated C string value of a String JsVar.  To achieve this execute a `jsvGetString` with a buffer sufficiently large to hold the result.
 
+
+
 Although we commonly think of strings as a sequence of characters meant for human input or output, within Espruino, we should also consider a string as a sequence of un-interpreted bytes.  This can be synonymous with a byte array in other languages.  With that in mind we have some useful byte manipulation routines including:
 
 * jsvAppendStringBuf - Append a byte array into our existing JsVar String.
 * jsvGetString - Retrieve the buffer of bytes.
 * jsvGetStringLength - Determine how big is the buffer of bytes.
 * jsvSetString - Replace the content of a buffer of bytes.  Buffer must be exact same size.
+
+####Working with Arrays
+We can get the content of an array of data as a contiguous buffer using the macro `JSV_GET_AS_CHAR_ARRAY(dataPtr, dataLen, jsArrayOfData).  This is an unusual macro as the 1st and 2nd parameters create variables.  For example:
+
+    JSV_GET_AS_CHAR_ARRAY(myData, myLen, myJSarray)
+
+will behave as:
+
+     char *myData = pointer to bytes of data;
+     size_t myLen = length of data;
+
+The data does **not** live beyond the current stack.
+
+#####Typed Arrays
+Note, `jsvIsArray` will return `false` for typed arrays.
 
 #Key Functions by category
 ##Objects
