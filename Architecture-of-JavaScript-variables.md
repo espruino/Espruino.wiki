@@ -141,6 +141,17 @@ will behave as:
 
 The data does **not** live beyond the current stack.
 
+If an object is passed in, the object can have special properties to define chunks of data ... for example:
+
+    {
+      data: [255,0,0],
+      count: 16
+    }
+
+will create a buffer of the bytes '255', '0', '0' repeated 16 times.
+
+The object containing `{data: xxx, count: xxx}` can also appear in other places such as in an array value.
+
 #####Typed Arrays
 Note, `jsvIsArray` will return `false` for typed arrays.
 
