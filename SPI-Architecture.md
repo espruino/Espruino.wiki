@@ -1,3 +1,6 @@
+**THIS WIKI IS OUT OF DATE.** check out [the README.md on GitHub](https://github.com/espruino/Espruino/blob/master/README.md) for docs on Espruino internals, or [see www.espruino.com](http://www.espruino.com) for searchable, up to date docs on using Espruino.
+
+
 Much of the SPI implementation of Espruino is board specific.  Within the jshardware.c source file which
 is to be implemented by each board, we will find a series of functions that have defined interfaces that
 must be honored.
