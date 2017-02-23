@@ -1,3 +1,6 @@
+**THIS WIKI IS OUT OF DATE.** check out [the README.md on GitHub](https://github.com/espruino/Espruino/blob/master/README.md) for docs on Espruino internals, or [see www.espruino.com](http://www.espruino.com) for searchable, up to date docs on using Espruino.
+
+
 The Espruino networking has an architecture model that appears to be implemented in `network.c`.  Various network support types can be compiled into the core code including:
 
 * `JSNETWORKTYPE_CC3000` - The CC3000 device.
