@@ -1,3 +1,6 @@
+**THIS WIKI IS OUT OF DATE.** check out [the README.md on GitHub](https://github.com/espruino/Espruino/blob/master/README.md) for docs on Espruino internals, or [see www.espruino.com](http://www.espruino.com) for searchable, up to date docs on using Espruino.
+
+
 ###Pin State
 
 We should realize that a pin is a physical plug or socket that can be electrically wired.  Now we must consider the concept of the state of a pin.  Loosely, we might consider this as whether the pin is input (we will read a signal) or output (we will write a signal) ... however it is not as black and white as that. See the following list:
@@ -99,7 +102,7 @@ There is also a Pin Class.  This has methods for:
 
 For example, to create a definition for a Pin we might code:
 
-    var myGPIO0 = new Pin(0);
+    var myGPIO0 = D0;
 
 To write a value we might code:
 
@@ -108,22 +111,6 @@ To write a value we might code:
 or
 
     digitalWrite(myGPIO0, true);
-
-The JshPinStates are:
-
-* `JSHPINSTATE_UNDEFINED` = 0
-* `JSHPINSTATE_GPIO_OUT` = 1
-* `JSHPINSTATE_GPIO_OUT_OPENDRAIN` = 2
-* `JSHPINSTATE_GPIO_IN` = 3
-* `JSHPINSTATE_GPIO_IN_PULLUP` = 4
-* `JSHPINSTATE_GPIO_IN_PULLDOWN` = 5
-* `JSHPINSTATE_ADC_IN` = 6
-* `JSHPINSTATE_AF_OUT` = 7
-* `JSHPINSTATE_AF_OUT_OPENDRAIN` = 8
-* `JSHPINSTATE_USART_IN` = 9
-* `JSHPINSTATE_USART_OUT` = 10
-* `JSHPINSTATE_DAC_OUT` = 11
-* `JSHPINSTATE_I2C` = 12
 
 In the build environment in the `boards` folder, there is a Python script for each of the board types.  Within this script we define a function which describes the pins available for each board.  For the ESP8266, we have a script called `ESP8266_BOARD.py` which defines the available pins.
 
