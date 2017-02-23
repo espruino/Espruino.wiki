@@ -1,3 +1,6 @@
+**THIS WIKI IS OUT OF DATE.** check out [the README.md on GitHub](https://github.com/espruino/Espruino/blob/master/README.md) for docs on Espruino internals, or [see www.espruino.com](http://www.espruino.com) for searchable, up to date docs on using Espruino.
+
+
 Here we are capturing the design of a generic WiFi interface that will be implemented by the likes of ESP8266.  The name of the interface has not been finalized but in this document, we will assume it will be called `wifi`.
 
 This page will be deleted and/or used for the basis of proper documentation when work has been completed.   There is a [forum thread](http://forum.espruino.com/conversations/275060/) discussing this work item.  There is also an explicit work item tracking the detailed implementation and design [(#589)](https://github.com/espruino/Espruino/issues/589).
