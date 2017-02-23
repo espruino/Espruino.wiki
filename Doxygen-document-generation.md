@@ -1,3 +1,6 @@
+**THIS WIKI IS OUT OF DATE.** check out [the README.md on GitHub](https://github.com/espruino/Espruino/blob/master/README.md) for docs on Espruino internals, or [see www.espruino.com](http://www.espruino.com) for searchable, up to date docs on using Espruino.
+
+
 The project has chosen [Doxygen](http://www.stack.nl/~dimitri/doxygen/index.html) as the documentation generation system.  You should install the Doxygen application following its own set of instructions.  The master configuration file for the Doxygen document generation for the project can be found in `Doxyfile` at the root of the project.  To generate the documentation, change to the root directory of the project and run:
 
     doxygen Doxyfile
