@@ -1,3 +1,6 @@
+**THIS WIKI IS OUT OF DATE.** check out [the README.md on GitHub](https://github.com/espruino/Espruino/blob/master/README.md) for docs on Espruino internals, or [see www.espruino.com](http://www.espruino.com) for searchable, up to date docs on using Espruino.
+
+
 The management of JavaScript variables within Espruino is possibly one of the most important areas of the projects.
 
 The code maintaining the JavaScript variables can be found within `src\jsvar.c`.  Within there you will find a wealth of functions for working with variables.
