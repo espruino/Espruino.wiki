@@ -1,3 +1,6 @@
+**THIS WIKI IS OUT OF DATE.** check out [the README.md on GitHub](https://github.com/espruino/Espruino/blob/master/README.md) for docs on Espruino internals, or [see www.espruino.com](http://www.espruino.com) for searchable, up to date docs on using Espruino.
+
+
 The in-line code documentation of jswrap processing can be found in `scripts\common.py` and should be consulted and referenced as the master source of truth.
 
 When we build Espruino, we are writing a set of C language functions.  In our JavaScript world, we may wish to define global JavaScript objects, functions, properties and other components which map to these C language capabilities.
